@@ -1,0 +1,24 @@
+<script type="text/javascript">
+    require(['jquery'], function ($) {
+
+        $('.fieldset-bundle-options .minus').on('click', function () {
+            let id = $(this).data('id');
+            let inputQty = $("input[name='bundle_option_qty[" + id + "]']");
+            if (inputQty.attr('disabled') === undefined) {
+                let qty = parseInt(inputQty.val()) - 1;
+                if (qty > 0) {
+                    inputQty.val(qty).trigger('change');
+                }
+            }
+        });
+
+        $('.fieldset-bundle-options .plus').on('click', function () {
+            let id = $(this).data('id');
+            let inputQty = $("input[name='bundle_option_qty[" + id + "]']");
+            if (inputQty.attr('disabled') === undefined) {
+                let qty = parseInt(inputQty.val()) + 1;
+                inputQty.val(qty).trigger('change');
+            }
+        });
+    });
+</script>

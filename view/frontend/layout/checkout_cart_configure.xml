@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <referenceBlock name="product.info.addtocart">
+        <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+            <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/configure/updatecart.phtml</argument>
+        </action>
+    </referenceBlock>
+    <referenceBlock name="product.info.addtocart.additional">
+        <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+            <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/configure/updatecart.phtml</argument>
+        </action>
+    </referenceBlock>
+</page>

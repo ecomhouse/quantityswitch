@@ -1,0 +1,188 @@
+// Productpage & shopping cart styles
+.box-tocart,
+.cart.table-wrapper {
+    .control {
+        position: relative;
+        width: 11rem !important;
+        height: 4.9rem;
+        display: flex;
+
+        &.qty {
+            border: 1px solid #D3D3D3;
+        }
+
+        .minus {
+            position: absolute;
+            height: 100%;
+            width: 2.6rem;
+            margin: 0;
+            z-index: 2;
+
+            button {
+                position: absolute;
+                border-radius: 0;
+                border: 0;
+                height: 100%;
+                padding: 0;
+                width: 1.6rem;
+                left: 1rem;
+                background: none;
+                top: 2px;
+                z-index: 1;
+
+                @media screen and (max-width: 640px) {
+                    left: 0.6rem;
+                }
+
+                &:before {
+                    content: url(EcomHouse_QuantitySwitch::images/icons/minus_icon.svg);
+                }
+
+                &:active {
+                    box-shadow: none;
+                }
+            }
+        }
+
+        .plus {
+            position: absolute;
+            height: 100%;
+            width: 2.6rem;
+            margin: 0;
+            right: 0;
+
+            button {
+                position: absolute;
+                border-radius: 0;
+                border: 0;
+                height: 100%;
+                padding: 0;
+                width: 1.6rem;
+                right: 1rem;
+                background: none;
+                top: 1px;
+                z-index: 1;
+
+                @media screen and (max-width: 640px) {
+                    right: 0.6rem;
+                }
+
+                &:before {
+                    content: url(EcomHouse_QuantitySwitch::images/icons/plus_icon.svg);
+                }
+
+                &:active {
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+
+    .input-text.qty {
+        height: 100% !important;
+        width: 100% !important;
+        border: 0 !important;
+        position: absolute;
+        z-index: 1;
+        font-size: 1.6rem;
+        margin-top: 0 !important;
+    }
+}
+
+// Minicart styles
+.minicart-wrapper {
+    .minicart-items {
+        .product-item-details  {
+            .details-qty {
+                position: relative;
+                margin: 1.5rem 0;
+                max-width: 9rem;
+    
+                .item-qty {
+                    padding: 5px;
+                    position: relative;
+                    width: 100%;
+                    border: 1px solid #DDE1ED;
+                    height: 4rem;
+                }
+    
+                .js-minus {
+                    position: absolute;
+                    height: 100%;
+                    width: 2.6rem;
+                    margin: 0;
+                    position: absolute;
+                    border-radius: 0;
+                    border: 0;
+                    height: 100%;
+                    padding: 0;
+                    width: 1.6rem;
+                    left: 1rem;
+                    background: none;
+                    top: 2px;
+                    z-index: 1;
+    
+                    @media screen and (max-width: 640px) {
+                        left: 0.6rem;
+                    }
+    
+                    &:before {
+                        content: url(EcomHouse_QuantitySwitch::images/icons/minus_icon.svg);
+                    }
+    
+                    &:active {
+                        box-shadow: none;
+                    }
+                }
+    
+                .js-plus {
+                    position: absolute;
+                    border-radius: 0;
+                    border: 0;
+                    height: 100%;
+                    padding: 0;
+                    width: 1.6rem;
+                    right: 1rem;
+                    background: none;
+                    top: 1px;
+                    z-index: 1;
+    
+                    @media screen and (max-width: 640px) {
+                        right: 0.6rem;
+                    }
+    
+                    &:before {
+                        content: url(EcomHouse_QuantitySwitch::images/icons/plus_icon.svg);
+                    }
+    
+                    &:active {
+                        box-shadow: none;
+                    }
+                }
+    
+                label {
+                    display: none;
+                }
+            }
+
+            .product.actions {
+                max-width: 10rem;
+            }
+        }
+    }
+}
+
+// Disable Update Button
+.cart.main.actions {
+    .action.update {
+        display: none;
+    }
+}
+
+.catalog-product-view {
+    .product-info-main {
+        .input-text.qty {
+            border: 1px solid #D3D3D3 !important;
+        }
+    }
+}
