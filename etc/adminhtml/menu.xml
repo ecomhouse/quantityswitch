@@ -2,13 +2,13 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
           <add id="EcomHouse_QuantitySwitch::section"
-               title="Quantity Switch"
+               title="Product Quantity Switch"
                module="EcomHouse_QuantitySwitch"
                sortOrder="80"
                parent="EcomHouseExtensions_Base::menu"
                resource="EcomHouse_QuantitySwitch::section"/>
           <add id="EcomHouse_QuantitySwitch::parent"
-               title="Quantity Switch"
+               title="Product Quantity Switch"
                module="EcomHouse_QuantitySwitch"
                sortOrder="81"
                parent="EcomHouseExtensions_Base::menu"

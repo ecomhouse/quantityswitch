@@ -6,7 +6,7 @@
         </tab>
         <section id="ecomhouse_quantity_switch" translate="label" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
             <class>separator-top</class>
-            <label>Quantity Switch</label>
+            <label>Product Quantity Switch</label>
             <tab>ecomhouse</tab>
             <resource>EcomHouse_QuantitySwitch::config</resource>
             <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
