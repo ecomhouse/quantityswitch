@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
-          <add id="EcomHouse_QuantitySwitch::section"
+          <!-- <add id="EcomHouse_QuantitySwitch::section"
                title="Product Quantity Switch"
                module="EcomHouse_QuantitySwitch"
                sortOrder="80"
@@ -20,6 +20,6 @@
                sortOrder="82"
                parent="EcomHouse_QuantitySwitch::parent"
                action="admin/system_config/edit/section/ecomhouse_quantity_switch"
-               resource="EcomHouse_QuantitySwitch::config"/>
+               resource="EcomHouse_QuantitySwitch::config"/> -->
     </menu>
 </config>
