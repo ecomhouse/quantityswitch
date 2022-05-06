@@ -22,8 +22,7 @@
     "minimum-stability": "dev",
     "require": {
         "php": ">=7.4",
-        "ecomhouse/base": "dev-master",
-        "ecomhouse/quantityswitch" : "dev-master"
+        "ecomhouse/base": "dev-master"
     },
     "autoload": {
         "files": [
