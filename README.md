@@ -1,16 +1,17 @@
-# Magento 2 Quantity Switch **by ecomhouse**
+# Magento 2 Product Quantity Switch **by ecomhouse**
 
 ## Description
 
-**Lorem lorem lorem ipsum lorem ipsum ipsum**
+**Easly decrese/inscrease product quantity using -/+ buttons**
 
 
 ![methods][img1]
+
+![methods][img2]
 ## Feature List
 
-- Lorem ipsum 1
-- Lorem ipsum 1
-- Lorem ipsum 1
+- easly decrease/increase products quantity from product page view and shopping cart view
+- shopping cart refreshes automatically after changing product quantity
 
 ## How to install
 
@@ -44,4 +45,5 @@ composer require ecomhouse/quantityswitch dev-master
 `if exist`
 - None
 
-[img1]: prev1.jpg
+[img1]: ecomhouse_qtyswitch1.png
+[img2]: ecomhouse_qtyswitch2.png
