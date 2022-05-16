@@ -1,8 +1,8 @@
-# Magento 2 Product Quantity Switch **by ecomhouse**
+# Magento 2 Quantity Switch **by ecomhouse**
 
 ## Description
 
-**Easly decrese/inscrease product quantity using -/+ buttons**
+**Easly decrease/inscrease product quantity using -/+ buttons**
 
 
 ![methods][img1]
@@ -45,5 +45,5 @@ composer require ecomhouse/quantityswitch dev-master
 `if exist`
 - None
 
-[img1]: ecomhouse_qtyswitch1.png
-[img2]: ecomhouse_qtyswitch2.png
+[img1]: ecomhouse_quantityswitch_1.png
+[img2]: ecomhouse_quantityswitch_2.png
