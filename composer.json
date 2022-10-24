@@ -11,18 +11,10 @@
             "homepage": "https://ecom.house/"
         }
     ],
-    "repositories": [
-        {
-            "name": "ecomhouse/quantityswitch",
-            "type": "vcs",
-            "url":  "http://gitlab.lazelab.com/volkanos/magento-modules/ecomhouse_quantityswitch.git",
-            "options": { "ssh2": { "privkey_file": "~/.ssh/composer" } } 
-        }
-    ],
     "minimum-stability": "dev",
     "require": {
         "php": ">=7.4",
-        "ecomhouse/base": "dev-master"
+        "ecomhouse/base": ">=1.0"
     },
     "autoload": {
         "files": [

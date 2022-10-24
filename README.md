@@ -32,7 +32,7 @@ bin/magento setup:upgrade && bin/magento setup:static-content:deploy -f && bin/m
 1. Run commend
 
 ```
-composer require ecomhouse/quantityswitch dev-master
+composer require ecomhouse/quantityswitch
 ```
 
 
