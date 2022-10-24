@@ -45,5 +45,5 @@ composer require ecomhouse/quantityswitch
 `if exist`
 - None
 
-[img1]: ecomhouse_quantityswitch_1.png
-[img2]: ecomhouse_quantityswitch_2.png
+[img1]: files/ecomhouse_quantityswitch_1.png
+[img2]: files/ecomhouse_quantityswitch_2.png
