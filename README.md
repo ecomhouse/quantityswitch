@@ -38,8 +38,6 @@ composer require ecomhouse/quantityswitch
 
 ### Other (config, dev tips)
 
-##### **1. Lorem ipsum**
-
 
 ## Help & docs
 `if exist`
