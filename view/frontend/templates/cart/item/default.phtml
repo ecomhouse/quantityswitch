@@ -33,9 +33,12 @@ $normalPrice = $model->getPrice();
                 </span>
             <?php endif; ?>
             <div class="product-item-details">
+                <?php $brandAttr = $product->getResource()->getAttribute('brand'); ?>
+                <?php if ($brandAttr && $brandAttr->usesSource()) : ?>
                 <div class="brand for-shopping-cart">
-                    <span><?php echo $model->getAttributeText('brand'); ?></span>
+                    <span><?php echo $escaper->escapeHtml($model->getAttributeText('brand')); ?></span>
                 </div>
+                <?php endif; ?>
                 <strong class="product-item-name">
                     <?php if ($block->hasProductUrl()) : ?>
                         <a href="<?= $escaper->escapeUrl($block->getProductUrl()) ?>"><?= $escaper->escapeHtml($block->getProductName()) ?></a>
