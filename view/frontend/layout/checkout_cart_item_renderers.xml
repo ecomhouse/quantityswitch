@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.item.renderers.default">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.simple">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.virtual">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.configurable">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.grouped">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.bundle">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="checkout.cart.item.renderers.downloadable">
+            <arguments>
+                <argument name="view_model" xsi:type="object">EcomHouse\QuantitySwitch\ViewModel\CartItem</argument>
+            </arguments>
+            <action method="setTemplate" ifconfig="ecomhouse_quantity_switch/general/enable">
+                <argument name="template" xsi:type="string">EcomHouse_QuantitySwitch::cart/item/default.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

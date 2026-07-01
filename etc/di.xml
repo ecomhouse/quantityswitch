@@ -1,9 +1,5 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
-    <!-- override cart/item/default.phtml file -->
-    <type name="Magento\Checkout\Block\Cart\AbstractCart">
-        <plugin name="default_template" type="EcomHouse\QuantitySwitch\Plugin\Cart\AbstractCart" sortOrder="1"/>
-    </type>
     <preference for="Magento\Bundle\Block\Catalog\Product\View\Type\Bundle\Option\Select" type="EcomHouse\QuantitySwitch\Block\Catalog\Product\View\Type\Bundle\Option\Select" />
     <preference for="Magento\Bundle\Block\Catalog\Product\View\Type\Bundle\Option\Radio" type="EcomHouse\QuantitySwitch\Block\Catalog\Product\View\Type\Bundle\Option\Radio" />
 </config>
