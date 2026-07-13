@@ -1,0 +1,8 @@
+# Known-safe strings that would otherwise trip the security gate.
+# One substring per line (grep -F match against the full "file:line:content" finding).
+# Not secret — this just says "this string is known-safe", same trust model as an eslint-disable comment.
+
+# CHANGELOG.md [1.0.2] entry describes REMOVING a leftover console.log (a real historical
+# fix, already shipped) — the §3.2 debug-leftover regex matches the word in the narrative
+# text, not an actual console.log call left in the code. No console.log exists in the source.
+dropped a leftover `console.log`

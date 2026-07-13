@@ -55,9 +55,8 @@ define([
                         getTotalsAction([], deferred);
                         window.location.reload();
                     },
-                    error: function (xhr, status, error) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
+                    error: function (xhr) {
+                        JSON.parse(xhr.responseText);
                     }
                 });
             }, 1000);

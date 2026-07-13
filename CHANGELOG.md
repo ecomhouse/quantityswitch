@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2] - 2026-07-13
+
+### Fixed
+- Replaced an `eval()` call on the cart-update AJAX error response in `js/cart/qtychange.js` with `JSON.parse()`, and dropped a leftover `console.log` — `eval` on a server response is an unnecessary code-execution risk for what was just a debug log.
+
+### Changed
+- License changed from LGPL-3.0-only to OSL-3.0, aligning with the house license standard used by every other `ecomhouse/*` module; added the canonical `LICENSE` file (previously missing).
+- Full README/CLAUDE.md/docs rewrite migrated in-repo from the `entirius-magento-docs` satellite site (which described an unreleased "2.0.0" that was never actually tagged or built): install/config/troubleshooting docs (`docs/how-to-use.md`, `docs/jak-uzywac.md`) now ship with the module instead of living only on the docs site.
+
 ## [1.0.1] - 2026-06-30
 
 ### Added
