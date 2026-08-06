@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-08-05
+
+### Fixed
+- Cart page's +/− controls no longer duplicate on Swissup Breeze storefronts when `ecomhouse/breezequantityswitch` is also installed. `checkout_cart_index.xml` and `checkout_cart_item_renderers.xml` apply globally (no theme scoping), so Breeze rendered both this module's own server-side `cart/item/default.phtml` markup (with its Luma-targeted `js/cart/qtychange.js`, which also does a jarring full-page `window.location.reload()` after every update) *and* the companion module's own AJAX-based controls side by side.
+- Added `view/frontend/layout/breeze_checkout_cart_index.xml`, using Swissup Breeze's own `breeze_<handle>` layout-merge convention (every top-level handle gets a `breeze_`-prefixed variant merged in after the original): removes this module's `cart.auto.update.qty` block and reverts all 7 `checkout.cart.item.renderers.*` blocks back to Magento core's own `Magento_Checkout::cart/item/default.phtml`, leaving Breeze to `ecomhouse/breezequantityswitch`'s own implementation while Luma is unaffected.
+
 ## [1.0.2] - 2026-07-13
 
 ### Fixed
