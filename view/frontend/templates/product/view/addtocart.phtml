@@ -1,5 +1,32 @@
 <?php
-/** @var $block \Magento\Catalog\Block\Product\View */
+
+declare(strict_types=1);
+
+/**
+ * @var $block \Magento\Catalog\Block\Product\View
+ * @var $escaper \Magento\Framework\Escaper
+ * @var $secureRenderer \Magento\Framework\View\Helper\SecureHtmlRenderer
+ */
+
+$qtySwitchScript = <<<JS
+require(['jquery'], function (\$) {
+    'use strict';
+
+    \$('.box-tocart .minus').on('click', function () {
+        \$('#qty').val(parseInt(\$('#qty').val(), 10) - 1).trigger('change');
+    });
+
+    \$('.box-tocart .plus').on('click', function () {
+        \$('#qty').val(parseInt(\$('#qty').val(), 10) + 1).trigger('change');
+    });
+
+    \$('#qty').on('change', function () {
+        if (parseInt(\$(this).val(), 10) < 1) {
+            \$(this).val('1');
+        }
+    });
+});
+JS;
 ?>
 <?php $_product = $block->getProduct(); ?>
 <?php $buttonTitle = __('Add to Cart'); ?>
@@ -8,48 +35,28 @@
         <div class="fieldset">
             <?php if ($block->shouldRenderQuantity()): ?>
                 <div class="field qty">
-                    <label class="label" for="qty"><span><?= /* @escapeNotVerified */ __('Qty') ?></span></label>
+                    <label class="label" for="qty"><span><?= $escaper->escapeHtml(__('Qty')) ?></span></label>
                     <div class="control">
                         <span class="minus"><button type="button" title="<?= $escaper->escapeHtmlAttr(__('Reduce the quantity')) ?>"></button></span>
                         <input type="number"
                                name="qty"
                                id="qty"
                                maxlength="12"
-                               value="<?= /* @escapeNotVerified */ $block->getProductDefaultQty() * 1 ?>"
-                               title="<?= /* @escapeNotVerified */ __('Qty') ?>" class="input-text qty"
+                               value="<?= $escaper->escapeHtmlAttr((string) ($block->getProductDefaultQty() * 1)) ?>"
+                               title="<?= $escaper->escapeHtml(__('Qty')) ?>" class="input-text qty"
                                data-validate="<?= $escaper->escapeHtml(json_encode($block->getQuantityValidators())) ?>"
                         />
                         <span class="plus"><button type="button" title="<?= $escaper->escapeHtmlAttr(__('Increase the quantity')) ?>" /></button></span>
-                        <script type="text/javascript">
-                            // This is the javascript codes help us to increase and decrease qty
-                            require(['jquery'], function($) {
-                                $('.box-tocart .minus').on('click', function() {
-                                    var qty = parseInt($('#qty').val());
-                                    qty = qty - 1;
-                                    $('#qty').val(qty).trigger('change');
-                                });
-                                $('.box-tocart .plus').on('click', function() {
-                                    var qty = parseInt($('#qty').val());
-                                    qty = qty + 1;
-                                    $('#qty').val(qty).trigger('change');
-                                });
-                                $('#qty').on('change', function() {
-                                    var qty = parseInt($(this).val());
-                                    if (qty < 1) {
-                                        $(this).val('1');
-                                    }
-                                });
-                            });
-                        </script>
+                        <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $qtySwitchScript, false) ?>
                     </div>
                 </div>
             <?php endif; ?>
             <div class="actions">
                 <button type="submit"
-                        title="<?= /* @escapeNotVerified */ $buttonTitle ?>"
+                        title="<?= $escaper->escapeHtmlAttr($buttonTitle) ?>"
                         class="action primary tocart"
                         id="product-addtocart-button">
-                    <span><?= /* @escapeNotVerified */ $buttonTitle ?></span>
+                    <span><?= $escaper->escapeHtml($buttonTitle) ?></span>
                 </button>
                 <?= $block->getChildHtml('', true) ?>
             </div>

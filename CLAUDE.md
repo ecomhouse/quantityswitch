@@ -54,3 +54,14 @@ that only run on page load).
 `etc/adminhtml/menu.xml` is entirely commented out (a shelved admin menu entry under
 `EcomHouseExtensions_Base::menu`) — inert, not currently wired to anything. Leave as-is unless
 actually adding an admin page; it's not a bug, just an unused stub.
+
+## Inline JavaScript must go through `$secureRenderer` (since 1.0.4)
+
+Every template that emits JavaScript renders it with
+`$secureRenderer->renderTag('script', [], $script, false)` rather than a literal `<script>` tag.
+Magento's CSP module registers those scripts with the page policy (by hash), so they survive a
+storefront running a restrictive `Content-Security-Policy`; a raw inline script is simply blocked
+there, and it is a Marketplace review finding. The sandbox runs CSP in report-only mode with
+`unsafe-inline`, so a regression here will **not** show up locally — keep the pattern when
+touching `load.phtml`, `cart/js.phtml`, `qtyupdate.phtml`, `product/view/addtocart.phtml`,
+`product/view/type/grouped.phtml` or `cart/item/configure/updatecart.phtml`.

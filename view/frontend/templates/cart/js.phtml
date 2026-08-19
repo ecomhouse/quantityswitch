@@ -1,14 +1,13 @@
-<script>
-    require([
-            'jquery'
-        ],
-        function ($) {
-            $(document).ready(function(e) {
-                require([
-                    'EcomHouse_QuantitySwitch/js/cart/qtychange'
-                ]);
+<?php
 
-                // $('.cart.main.actions .action.update').remove();
-            });
-        });
-</script>
+declare(strict_types=1);
+
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/** @var SecureHtmlRenderer $secureRenderer */
+
+$script = <<<JS
+require(['EcomHouse_QuantitySwitch/js/cart/qtychange']);
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

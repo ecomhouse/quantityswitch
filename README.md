@@ -9,7 +9,7 @@ totals — no manual "Update Cart" click needed.
 | Requirement | Version |
 |---|---|
 | Magento Open Source | `2.4.x` |
-| PHP | `>= 7.4` |
+| PHP | `>= 8.2` |
 | `ecomhouse/base` | `^1.0` |
 
 ## Installation

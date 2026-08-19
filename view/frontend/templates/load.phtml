@@ -1,5 +1,13 @@
-<script>
-    require(['jquery', 'qtychange'], function ($) {
+<?php
 
-    });
-</script>
+declare(strict_types=1);
+
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/** @var SecureHtmlRenderer $secureRenderer */
+
+$script = <<<JS
+require(['jquery', 'qtychange']);
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

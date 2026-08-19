@@ -1,14 +1,8 @@
 define([
-    'jquery',
-    'Magento_Checkout/js/action/get-totals',
-    'Magento_Customer/js/customer-data',
-    'Magento_Checkout/js/model/quote',
-    'Magento_Checkout/js/model/cart/totals-processor/default',
-    'Magento_Checkout/js/model/shipping-rate-registry'
-], function ($, getTotalsAction, customerData, quote, totalsDefaultProvider, rateRegistry) {
+    'jquery'
+], function ($) {
     $(document).ready(function () {
         var timeoutIdReloadCart = null;
-        var timeoutIdLabelCount = null;
 
         $(document).on('change', '.input-text.qty', function () {
             reloadCart();
@@ -34,45 +28,20 @@ define([
 
         const reloadCart = () => {
             clearTimeout(timeoutIdReloadCart);
-            var form = $('form#form-validate');
+
+            /*
+             * Submit the cart form natively instead of mirroring it with an AJAX request.
+             *
+             * The previous implementation sent the form over $.ajax (which defaults to GET),
+             * swapped the returned markup in, and called window.location.reload() immediately.
+             * That reload raced the session write of the request that had just changed the
+             * quantity, so the next page - and every customer-data section it fetched, the
+             * native minicart included - was built from the previous cart. A plain submit lets
+             * Magento update, redirect and repaint in the order it was designed for.
+             */
             timeoutIdReloadCart = setTimeout(function () {
-                $.ajax({
-                    url: form.attr('action'),
-                    data: form.serialize(),
-                    showLoader: true,
-                    success: function (res) {
-                        var parsedResponse = $.parseHTML(res);
-                        var result = $(parsedResponse).find("#form-validate");
-                        var sections = ['cart'];
-
-                        $("#form-validate").replaceWith(result);
-
-                        /* Minicart reloading */
-                        customerData.reload(sections, true);
-
-                        /* Totals summary reloading */
-                        var deferred = $.Deferred();
-                        getTotalsAction([], deferred);
-                        window.location.reload();
-                    },
-                    error: function (xhr) {
-                        JSON.parse(xhr.responseText);
-                    }
-                });
+                $('form#form-validate').trigger('submit');
             }, 1000);
-
-            clearTimeout(timeoutIdLabelCount);
-            timeoutIdLabelCount = setTimeout(function () {
-                // totalsDefaultProvider.estimateTotals(quote.shippingAddress());
-
-                var address = quote.shippingAddress();
-                address.trigger_reload = new Date().getTime();
-                rateRegistry.set(address.getKey(), null);
-                rateRegistry.set(address.getCacheKey(), null);
-                quote.shippingAddress(address);
-
-                $('.page-title').find('.summary-count').text('(' + $('.counter-number').text() + ')');
-            }, 2500);
         }
 
     });

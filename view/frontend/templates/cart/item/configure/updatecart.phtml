@@ -4,7 +4,31 @@
  * See COPYING.txt for license details.
  */
 
-/** @var $block \Magento\Catalog\Block\Product\View */
+/**
+ * @var $block \Magento\Catalog\Block\Product\View
+ * @var $escaper \Magento\Framework\Escaper
+ * @var $secureRenderer \Magento\Framework\View\Helper\SecureHtmlRenderer
+ */
+
+$qtySwitchScript = <<<JS
+require(['jquery'], function (\$) {
+    'use strict';
+
+    \$('.box-tocart .minus').on('click', function () {
+        \$('#qty').val(parseInt(\$('#qty').val(), 10) - 1).trigger('change');
+    });
+
+    \$('.box-tocart .plus').on('click', function () {
+        \$('#qty').val(parseInt(\$('#qty').val(), 10) + 1).trigger('change');
+    });
+
+    \$('#qty').on('change', function () {
+        if (parseInt(\$(this).val(), 10) < 1) {
+            \$(this).val('1');
+        }
+    });
+});
+JS;
 ?>
 <?php $_product = $block->getProduct(); ?>
 <?php $buttonTitle = __('Update Cart'); ?>
@@ -25,27 +49,7 @@
                                class="input-text qty"
                                data-validate="<?= $escaper->escapeHtml(json_encode($block->getQuantityValidators())) ?>"/>
                         <span class="plus"><button type="button" title="<?= $escaper->escapeHtmlAttr(__('Increase the quantity')) ?>" /></button></span>
-                        <script type="text/javascript">
-                            // This is the javascript codes help us to increase and decrease qty
-                            require(['jquery'], function($) {
-                                $('.box-tocart .minus').on('click', function() {
-                                    var qty = parseInt($('#qty').val());
-                                    qty = qty - 1;
-                                    $('#qty').val(qty).trigger('change');
-                                });
-                                $('.box-tocart .plus').on('click', function() {
-                                    var qty = parseInt($('#qty').val());
-                                    qty = qty + 1;
-                                    $('#qty').val(qty).trigger('change');
-                                });
-                                $('#qty').on('change', function() {
-                                    var qty = parseInt($(this).val());
-                                    if (qty < 1) {
-                                        $(this).val('1');
-                                    }
-                                });
-                            });
-                        </script>
+                        <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $qtySwitchScript, false) ?>
                     </div>
                 </div>
             <?php endif; ?>

@@ -9,7 +9,31 @@
  *
  * @var $block \Magento\Catalog\Block\Product\View\BaseImage
  * @var $block \Magento\GroupedProduct\Block\Product\View\Type\Grouped
+ * @var $secureRenderer \Magento\Framework\View\Helper\SecureHtmlRenderer
  */
+
+$qtySwitchScript = <<<JS
+require(['jquery'], function (\$) {
+    'use strict';
+
+    \$('.control.qty .minus').on('click', function () {
+        var id = \$(this).data('id'),
+            inputQty = \$("input[name='super_group[" + id + "]']"),
+            qty = parseInt(inputQty.val(), 10) - 1;
+
+        if (qty > 0) {
+            inputQty.val(qty);
+        }
+    });
+
+    \$('.control.qty .plus').on('click', function () {
+        var id = \$(this).data('id'),
+            inputQty = \$("input[name='super_group[" + id + "]']");
+
+        inputQty.val(parseInt(inputQty.val(), 10) + 1);
+    });
+});
+JS;
 ?>
 <?php $block->setPreconfiguredValue(); ?>
 <?php $_product = $block->getProduct(); ?>
@@ -97,26 +121,6 @@
             </tbody>
         <?php endif; ?>
     </table>
-    <script type="text/javascript">
-        // This is the javascript codes help us to increase and decrease qty
-        require(['jquery'], function($) {
-
-            $('.control.qty .minus').on('click', function() {
-                let id = $(this).data('id');
-                let inputQty = $("input[name='super_group["+id+"]']");
-                let qty = parseInt(inputQty.val()) - 1;
-                if (qty > 0) {
-                    inputQty.val(qty);
-                }
-            });
-
-            $('.control.qty .plus').on('click', function() {
-                let id = $(this).data('id');
-                let inputQty = $("input[name='super_group["+id+"]']");
-                let qty = parseInt(inputQty.val()) + 1;
-                inputQty.val(qty);
-            });
-        });
-    </script>
+    <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $qtySwitchScript, false) ?>
 </div>
 <div id="validation-message-box"></div>

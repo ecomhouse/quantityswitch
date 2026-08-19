@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.4] - 2026-08-19
+
+### Fixed
+
+- Cart quantity changes left every customer-data section - the native minicart counter included -
+  showing the previous cart until an unrelated action refreshed them. The handler mirrored the
+  cart form over `$.ajax` (which defaults to **GET**), swapped the returned markup in, fired
+  `customerData.reload(['cart'], true)` plus `getTotals()`, and then called
+  `window.location.reload()` immediately. That reload raced the session write of the request that
+  had just changed the quantity, so the next page and its sections were built from the pre-update
+  quote. Replaced with a native `form#form-validate` submit, keeping the existing 1s debounce, so
+  Magento updates, redirects and repaints in the order it was designed for.
+
+### Security
+
+- Every executable inline `<script>` in the module's templates now renders through Magento's
+  `SecureHtmlRenderer` (`$secureRenderer->renderTag('script', ...)`), which registers the script
+  with the CSP policy. Raw inline scripts are blocked outright on any storefront running a
+  restrictive Content-Security-Policy, and they are a Marketplace review finding. Affects
+  `load.phtml`, `cart/js.phtml`, `qtyupdate.phtml`, `product/view/addtocart.phtml`,
+  `product/view/type/grouped.phtml` and `cart/item/configure/updatecart.phtml`.
+- `product/view/addtocart.phtml`: replaced the five remaining `@escapeNotVerified` annotations
+  (removed from Magento in 2.3) with explicit `$escaper` calls.
+
+### Changed
+
+- `registration.php`: dropped the `@author`/`@copyright` file header, per the house PHP style.
+- `composer.json`: `php` constraint raised from `>=7.4` to `>=8.2` (Magento 2.4.8 requires PHP
+  8.3+), and the missing `extra.magento.module` entry added.
+
+### Removed
+
+- Commented-out dead code in `cart/js.phtml`, and the now-unused `get-totals`, `customer-data`,
+  `quote`, `totals-processor` and `shipping-rate-registry` JS dependencies.
+
 ## [1.0.3] - 2026-08-05
 
 ### Fixed
